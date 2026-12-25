@@ -1,0 +1,50 @@
+<h2>Compare</h2>
+@if (comparison.candidates().length > 1) {
+  <p>Flip through them with the arrow keys, <kbd>Space</kbd> goes back and forth between two.</p>
+} @else {
+  <p>There's only one theme here so far. Paste a link to compare it with another one.</p>
+}
+
+<div class="list" role="radiogroup" aria-label="Themes to compare">
+  @for (candidate of comparison.candidates(); track candidate.id) {
+    <div class="candidate" [class.shown]="comparison.shown().id === candidate.id">
+      <label>
+        <input
+          type="radio"
+          name="candidate"
+          [checked]="comparison.shown().id === candidate.id"
+          (change)="comparison.show(candidate.id)"
+        />
+        <span class="wall" aria-hidden="true">
+          @for (ref of refsIn(candidate); track ref) {
+            <i [style.background]="colorIn(candidate, ref)"></i>
+          }
+        </span>
+        <span class="name">{{ candidate.name || 'Unnamed' }}</span>
+      </label>
+      @if (candidate.mine) {
+        <button type="button" (click)="comparison.edit(candidate)">Edit</button>
+      } @else {
+        <button type="button" (click)="keep(candidate)">Keep</button>
+        <button type="button" (click)="remove(candidate)">Remove</button>
+      }
+    </div>
+  }
+</div>
+
+<label class="add">
+  Add another theme
+  <input
+    type="text"
+    placeholder="Paste a Themeow link"
+    autocomplete="off"
+    spellcheck="false"
+    #field
+    (input)="add(field)"
+  />
+</label>
+@if (broken()) {
+  <p class="broken" role="alert">
+    That's not a whole Themeow link, maybe a part got lost while copying.
+  </p>
+}

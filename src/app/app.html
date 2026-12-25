@@ -1,0 +1,72 @@
+<div class="layout" ngTabs>
+  <header>
+    <h1>
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M5 4l7 5a13 13 0 0 1 8 0l7-5v14a11 10 0 0 1-22 0z" />
+        <circle cx="12" cy="17" r="1.8" />
+        <circle cx="20" cy="17" r="1.8" />
+      </svg>
+      themeow
+    </h1>
+    <div
+      class="themes"
+      ngTabList
+      aria-label="Your themes"
+      [hidden]="comparison.open()"
+      [(selectedTab)]="store.activeId"
+    >
+      @for (tab of store.tabs(); track tab.id) {
+        <button
+          type="button"
+          ngTab
+          title="Double-click to rename"
+          [value]="tab.id"
+          (dblclick)="designer()?.rename()"
+        >
+          <i [style.background]="stripes(tab.palette)"></i>{{ tab.name || 'Unnamed' }}
+        </button>
+      }
+    </div>
+    @if (!comparison.open()) {
+      <button type="button" (click)="store.add()">New theme</button>
+      @if (store.closed(); as closed) {
+        <button type="button" (click)="store.reopen()">Bring back {{ closed.name }}</button>
+      }
+    }
+    <button type="button" class="compare" (click)="comparison.toggle()">
+      {{ comparison.open() ? 'Back to designing' : 'Compare' }}
+    </button>
+    <button
+      type="button"
+      class="toggle"
+      [attr.aria-pressed]="store.wear()"
+      (click)="store.wear.set(!store.wear())"
+    >
+      Wear my palette
+    </button>
+  </header>
+  <div class="stripe" aria-hidden="true" [style.background]="stripe()"></div>
+
+  @if (brokenLink()) {
+    <p class="broken" role="alert">
+      That link is broken, maybe a part got lost while copying. Your own themes are still here.
+      <button type="button" (click)="brokenLink.set(false)">Okay</button>
+    </p>
+  }
+
+  <main ngTabPanel [value]="store.active().id">
+    <ng-template ngTabContent>
+      @if (comparison.open()) {
+        <app-compare />
+      } @else {
+        <app-designer />
+      }
+      <app-preview
+        [theme]="theme()"
+        [selected]="editing() && store.panel() === 'theme' ? store.selected() : undefined"
+        [inspectable]="editing()"
+        (inspected)="inspect($event)"
+      />
+    </ng-template>
+  </main>
+</div>

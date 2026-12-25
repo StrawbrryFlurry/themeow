@@ -1,0 +1,50 @@
+<div class="window" ngTabs>
+  <div class="explorer" aria-hidden="true" appGround="app.panel">
+    <span class="heading" appInk="app.muted">Observatory</span>
+    <span appInk="app.text">src</span>
+    @for (sample of files; track sample.file) {
+      @if (sample.file === file()) {
+        <span class="file open" appGround="app.selection">{{ sample.file }}</span>
+      } @else {
+        <span class="file closed" (click)="open($event, sample.file)">{{ sample.file }}</span>
+      }
+    }
+    <span class="file" appInk="app.success">ImportJob.cs</span>
+    <span class="file" appInk="app.info">CatalogStore.cs</span>
+    <span class="file" appInk="app.error">StarEntry.cs</span>
+    <span class="file" appInk="app.faint">coverage.xml</span>
+  </div>
+
+  <div class="editor">
+    <div
+      class="tabs"
+      ngTabList
+      aria-label="Example files"
+      [selectedTab]="file()"
+      (selectedTabChange)="select($event)"
+    >
+      @for (sample of files; track sample.file) {
+        <button type="button" ngTab [value]="sample.file">{{ sample.file }}</button>
+      }
+    </div>
+    @for (sample of files; track sample.file) {
+      <div class="code" ngTabPanel [value]="sample.file" appGround="app.background">
+        <ng-template ngTabContent>
+          <!-- prettier-ignore -->
+          <pre>@for (line of sample.lines; track $index) {<div class="line" [class.current]="$index === currentLine" [attr.data-target]="$index === currentLine ? 'app.hover' : null"><span class="number" aria-hidden="true" [appInk]="$index === currentLine ? 'app.muted' : 'app.faint'">{{ $index + 1 }}</span>@for (token of line; track $index) {@if (token.target; as target) {<span [class.squiggle]="token.color === 'unresolved'" [appInk]="target">{{ token.text }}</span>} @else {{{ token.text }}}}</div>}</pre>
+        </ng-template>
+      </div>
+    }
+    <div class="terminal" appGround="app.background">
+      <span class="panel-title" appInk="app.text">Terminal</span>
+      <app-terminal-text [text]="testRun" />
+    </div>
+  </div>
+
+  <div class="status" aria-hidden="true" appGround="app.panel">
+    <span class="remote" appGround="app.accent"><span appInk="app.onAccent">main</span></span>
+    <span appInk="app.error">1 error</span>
+    <span appInk="app.warning">1 warning</span>
+    <span class="language" appInk="app.muted">{{ language() }}</span>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="showcases" ngTabs>
+  <div class="switch" ngTabList aria-label="Showcase" [(selectedTab)]="showcase">
+    <button type="button" ngTab value="editor">Editor</button>
+    <button type="button" ngTab value="terminal">Terminal</button>
+    <button type="button" ngTab value="desktop">Desktop</button>
+  </div>
+  <div class="showcase" ngTabPanel value="editor" (click)="inspect($event)">
+    <ng-template ngTabContent><app-editor [(file)]="file" /></ng-template>
+  </div>
+  <div class="showcase" ngTabPanel value="terminal" (click)="inspect($event)">
+    <ng-template ngTabContent><app-terminal /></ng-template>
+  </div>
+  <div class="showcase" ngTabPanel value="desktop" (click)="inspect($event)">
+    <ng-template ngTabContent><app-desktop /></ng-template>
+  </div>
+</div>

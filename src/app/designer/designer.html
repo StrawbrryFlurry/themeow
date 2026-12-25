@@ -1,0 +1,186 @@
+<div class="title">
+  <input
+    type="text"
+    aria-label="Theme name"
+    [maxLength]="maxNameLength"
+    [value]="theme().name"
+    #name
+    (input)="store.rename(name.value)"
+    (keydown.enter)="name.blur()"
+  />
+  <button
+    type="button"
+    class="icon"
+    aria-label="Rename theme"
+    title="Rename theme"
+    (click)="rename()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z" /></svg>
+  </button>
+  <button
+    type="button"
+    class="icon"
+    aria-label="Undo"
+    title="Undo"
+    [disabled]="!store.canUndo()"
+    (click)="store.undo()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="icon"
+    aria-label="Redo"
+    title="Redo"
+    [disabled]="!store.canRedo()"
+    (click)="store.redo()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="icon"
+    aria-label="Close theme"
+    title="Close theme"
+    (click)="store.close()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+</div>
+
+<div class="panels" ngTabs>
+  <div class="switch" ngTabList aria-label="What to edit" [(selectedTab)]="store.panel">
+    <button type="button" ngTab value="palette">Palette</button>
+    <button type="button" ngTab value="theme">Theme</button>
+    <button type="button" ngTab value="share">Share</button>
+  </div>
+  <div class="panel split palette" ngTabPanel value="palette">
+    <ng-template ngTabContent>
+      <div class="scroll">
+        <div class="hint">
+          <p>{{ hint() }}</p>
+          @if (theme().extras.length < maxExtras) {
+            <button type="button" title="Give a color of your own a name" (click)="addColor()">
+              Add a color
+            </button>
+          }
+        </div>
+        <div class="wall" role="radiogroup" aria-label="Your palette">
+          @for (row of rows; track $index) {
+            <div class="row">
+              @for (slot of row; track slot) {
+                <app-swatch
+                  [big]="row === rows[0]"
+                  [ref]="slot"
+                  [colors]="theme()"
+                  [chosen]="store.chosen() === slot"
+                  [locked]="theme().locked.includes(slot)"
+                  (picked)="store.choose(slot)"
+                  (lockToggled)="store.toggleLock(slot)"
+                />
+              }
+            </div>
+          }
+          @if (theme().extras.length) {
+            <div class="row extras">
+              @for (extra of theme().extras; track extra.id) {
+                <app-swatch
+                  [ref]="extra.id"
+                  [colors]="theme()"
+                  [chosen]="store.chosen() === extra.id"
+                  (picked)="store.choose(extra.id)"
+                />
+              }
+            </div>
+          }
+        </div>
+
+        <section #editor class="editor" [attr.aria-label]="colorName()">
+          <app-picker
+            [color]="color()"
+            [kind]="kind()"
+            [background]="kind() === 'ground' ? undefined : theme().palette.background"
+            (picked)="store.setColor(store.chosen(), $event)"
+          >
+            <div>
+              @if (extra(); as extra) {
+                <input
+                  type="text"
+                  class="color-name"
+                  aria-label="Color name"
+                  [maxLength]="maxColorNameLength"
+                  [value]="extra.name"
+                  #colorNameField
+                  (input)="store.renameExtra(extra.id, colorNameField.value)"
+                  (keydown.enter)="colorNameField.blur()"
+                />
+              } @else {
+                <h2>{{ colorName() }}</h2>
+              }
+              <p>{{ use() }}</p>
+            </div>
+          </app-picker>
+          <div class="footer">
+            @if (slot(); as slot) {
+              <label>
+                <input
+                  type="checkbox"
+                  [checked]="theme().locked.includes(slot)"
+                  (change)="store.toggleLock(slot)"
+                />
+                Keep when shuffling
+              </label>
+            }
+            @if (extra(); as extra) {
+              <button type="button" (click)="store.removeExtra(extra.id)">Remove</button>
+            }
+            @if (faint()) {
+              <button
+                type="button"
+                class="warning"
+                title="Too little contrast to the background"
+                (click)="store.makeReadable(store.chosen())"
+              >
+                Make readable
+              </button>
+            }
+          </div>
+        </section>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="shuffle" (click)="store.shuffle()">
+          Shuffle the rest <kbd>Space</kbd>
+        </button>
+
+        <div class="rolls" role="group" aria-label="Earlier shuffles">
+          @for (roll of earlier(); track roll) {
+            <button
+              type="button"
+              title="Go back to this shuffle"
+              [attr.aria-label]="'Go back to shuffle ' + (earlier().length - $index)"
+              [style.background]="roll.background"
+              (click)="store.wearRoll(roll)"
+            >
+              <i [style.background]="stripes(roll)"></i>
+            </button>
+          }
+        </div>
+      </div>
+    </ng-template>
+  </div>
+  <div class="panel split" ngTabPanel value="theme">
+    <ng-template ngTabContent>
+      <app-inspector />
+    </ng-template>
+  </div>
+  <div class="panel" ngTabPanel value="share">
+    <ng-template ngTabContent>
+      <app-share />
+    </ng-template>
+  </div>
+</div>

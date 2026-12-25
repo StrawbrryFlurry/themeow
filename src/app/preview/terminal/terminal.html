@@ -1,0 +1,18 @@
+<div class="window" appGround="app.background">
+  <div class="tabs" appGround="app.panel">
+    <span class="tab" appGround="app.accent"><b appInk="app.onAccent">1 fish</b></span>
+    <span class="tab" appInk="app.muted">2 nvim</span>
+    <span class="tab" appInk="app.muted">3 btop</span>
+  </div>
+  <div class="panes">
+    <div class="pane active"><app-terminal-text [text]="shell" /></div>
+    <div class="side">
+      <div class="pane">
+        <app-terminal-text [text]="fetch()" />
+        <app-terminal-text class="blocks" [text]="allColors" />
+      </div>
+      <div class="pane"><app-terminal-text [text]="gitLog" /></div>
+      <div class="pane"><app-terminal-text [text]="monitor" /></div>
+    </div>
+  </div>
+</div>

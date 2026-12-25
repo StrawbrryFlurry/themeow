@@ -1,0 +1,12 @@
+:host {
+  height: auto;
+}
+
+pre {
+  margin: 0;
+  font: 14px/1.65 var(--code-font);
+}
+
+div {
+  min-height: 1.65em;
+}

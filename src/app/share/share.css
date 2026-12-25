@@ -1,0 +1,43 @@
+:host {
+  display: grid;
+  gap: 12px;
+}
+
+section {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--background);
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status {
+  color: var(--success);
+  overflow-wrap: anywhere;
+}
+
+.status:empty {
+  display: none;
+}

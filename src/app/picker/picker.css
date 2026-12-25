@@ -1,0 +1,131 @@
+:host {
+  display: grid;
+  gap: 12px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  margin-right: auto;
+}
+
+.heading button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  padding: 0;
+}
+
+svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hex {
+  width: 92px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: 14px var(--code-font);
+}
+
+.sheet {
+  display: grid;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--hairline);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+i {
+  position: relative;
+  height: 20px;
+}
+
+i:hover {
+  box-shadow: inset 0 0 0 2px var(--background);
+}
+
+.faint {
+  scale: 0.4;
+}
+
+.current::after {
+  position: absolute;
+  inset: 3px;
+  border: 2px solid var(--background);
+  border-radius: 2px;
+  content: '';
+}
+
+.sliders {
+  display: grid;
+  gap: 6px;
+}
+
+label {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.marked {
+  position: relative;
+  display: grid;
+}
+
+b {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--background);
+  pointer-events: none;
+}
+
+input[type='range'] {
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px var(--hairline);
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  width: 18px;
+  height: 26px;
+  border: 3px solid var(--text);
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px var(--background),
+    inset 0 0 0 1px var(--background);
+  appearance: none;
+}
+
+input[type='range']::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 18px;
+  height: 26px;
+  border: 3px solid var(--text);
+  border-radius: 6px;
+  background: none;
+  box-shadow:
+    0 0 0 2px var(--background),
+    inset 0 0 0 1px var(--background);
+}

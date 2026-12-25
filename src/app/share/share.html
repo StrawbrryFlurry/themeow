@@ -1,0 +1,22 @@
+@for (exporter of exporters; track exporter.name) {
+  <section>
+    <h2>{{ exporter.name }}</h2>
+    <p>{{ exporter.about }}</p>
+    <div class="actions">
+      @for (action of exporter.actions; track action.label) {
+        <button
+          type="button"
+          [attr.aria-label]="exporter.name + ': ' + action.label"
+          (click)="run(exporter, action)"
+        >
+          {{ action.label }}
+        </button>
+      }
+    </div>
+    <p
+      class="status"
+      role="status"
+      [textContent]="status().exporter === exporter.name ? status().message : ''"
+    ></p>
+  </section>
+}

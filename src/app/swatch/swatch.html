@@ -1,0 +1,31 @@
+<label [title]="use()">
+  <input
+    type="radio"
+    name="slot"
+    [attr.aria-label]="name() + (faint() ? ', hard to read' : '')"
+    [checked]="chosen()"
+    (change)="picked.emit()"
+  />
+  <span class="name">{{ name() }}</span>
+  @if (faint()) {
+    <span class="faint">hard to read</span>
+  }
+</label>
+@if (lockable()) {
+  <button
+    type="button"
+    [attr.aria-pressed]="locked()"
+    [attr.aria-label]="'Keep ' + name()"
+    [title]="locked() ? 'Stays when you shuffle' : 'Changes when you shuffle'"
+    (click)="lockToggled.emit()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="5" y="11" width="14" height="9" rx="3" />
+      @if (locked()) {
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      } @else {
+        <path d="M8 11V7a4 4 0 0 1 7.6-1.7" />
+      }
+    </svg>
+  </button>
+}

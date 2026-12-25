@@ -1,0 +1,106 @@
+:host {
+  position: relative;
+  display: block;
+  height: 66px;
+  background: var(--swatch);
+  color: var(--on-swatch);
+}
+
+:host(.big) {
+  height: 104px;
+}
+
+label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: end;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+:host(.big) label {
+  padding: 12px 14px;
+  font-size: 15px;
+}
+
+label:hover {
+  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--on-swatch), transparent 55%);
+}
+
+:host(.chosen) label {
+  box-shadow:
+    inset 0 0 0 3px var(--text),
+    inset 0 0 0 5px var(--background);
+}
+
+label:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--on-swatch);
+  outline-offset: -8px;
+}
+
+input {
+  position: absolute;
+  opacity: 0;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.faint {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  opacity: 0;
+}
+
+:host(:hover) button {
+  opacity: 0.6;
+}
+
+button:hover,
+button:focus-visible,
+button[aria-pressed='true'] {
+  opacity: 1 !important;
+}
+
+button:focus-visible {
+  outline-color: var(--on-swatch);
+  outline-offset: -4px;
+}
+
+button[aria-pressed='true'] rect {
+  fill: currentColor;
+}
+
+svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@media (hover: none) {
+  button[aria-pressed='false'] {
+    display: none;
+  }
+}

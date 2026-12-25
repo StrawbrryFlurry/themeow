@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  scrollbar-color: var(--hairline) transparent;
+  --hairline: color-mix(in oklab, var(--text) 12%, transparent);
+  --tint: color-mix(in oklab, var(--text) 8%, transparent);
+  --code-font: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: color-mix(in oklab, var(--background), black 22%);
+  color: var(--text);
+  font:
+    15px/1.5 ui-rounded,
+    Nunito,
+    Inter,
+    system-ui,
+    sans-serif;
+  transition: background 0.25s;
+}
+
+button {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--tint);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+kbd {
+  padding: 1px 7px;
+  border: 1px solid color-mix(in oklab, currentColor, transparent 55%);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

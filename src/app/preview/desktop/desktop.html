@@ -1,0 +1,107 @@
+<div class="window">
+  <svg
+    class="wallpaper"
+    viewBox="0 0 1000 800"
+    preserveAspectRatio="xMidYMax slice"
+    aria-hidden="true"
+  >
+    <rect class="sky" width="1000" height="800" />
+    <circle class="moon" cx="860" cy="410" r="60" />
+    <g class="stars">
+      <circle cx="560" cy="250" r="3" />
+      <circle cx="640" cy="400" r="2.5" />
+      <circle cx="720" cy="500" r="2.5" />
+      <circle cx="960" cy="350" r="3.5" />
+      <circle cx="610" cy="330" r="2" />
+      <circle cx="760" cy="350" r="2" />
+    </g>
+    <path class="far" d="M0 640L180 520L330 610L520 500L700 610L840 540L1000 630V800H0Z" />
+    <path class="near" d="M0 720Q250 620 520 690T1000 660V800H0Z" />
+    <path
+      class="cat"
+      d="M740 720C732 688 742 666 756 654L752 628L767 639Q776 636 786 639L801 628L798 655C814 670 822 692 818 720Z"
+    />
+    <path class="tail" d="M812 714C840 718 850 700 844 686" />
+  </svg>
+
+  <div class="bar" appGround="app.panel">
+    <div class="workspaces">
+      <span class="pill" appGround="app.accent"><b appInk="app.onAccent">1</b></span>
+      <span appInk="app.text">2</span>
+      <span appInk="app.faint">3</span>
+    </div>
+    <span appInk="app.text">Fri 25 Dec, 21:40</span>
+    <div class="tray">
+      <span appInk="app.info">Wi-Fi</span>
+      <span appInk="app.success">82%</span>
+      <span class="pill" appGround="app.badge"><b appInk="app.onAccent">3</b></span>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="app focused" appGround="app.background">
+      <div class="titlebar" appGround="app.panel">
+        <span appInk="app.text">Settings</span>
+        <span appInk="app.muted">✕</span>
+      </div>
+      <div class="settings">
+        <div class="nav" appGround="app.panel">
+          <span appInk="app.text">Network</span>
+          <span appGround="app.selection">Night light</span>
+          <span appGround="app.hover">Sound</span>
+          <span appInk="app.text">Displays</span>
+          <span appInk="app.text">Power</span>
+          <span appInk="app.faint">Bluetooth</span>
+        </div>
+        <div class="page">
+          <h3 appInk="app.text">Night light</h3>
+          <p appInk="app.muted">Easier on your eyes when you stay up for the stars.</p>
+
+          <div class="setting">
+            <span appInk="app.text">Turn on after sunset</span>
+            <span class="toggle on" appGround="app.accent"><i appGround="app.onAccent"></i></span>
+          </div>
+          <div class="setting">
+            <span appInk="app.text">Dim the wallpaper</span>
+            <span class="toggle" appGround="app.border"><i appGround="app.muted"></i></span>
+          </div>
+          <div class="setting">
+            <span appInk="app.text">Warmth</span>
+            <span class="slider" appGround="app.border"><i appGround="app.accent"></i></span>
+          </div>
+          <div class="field" appGround="app.raised">
+            <span appInk="app.muted">Search for a place</span>
+          </div>
+          <a appInk="app.link">How does this work?</a>
+
+          <div class="notes">
+            <span appInk="app.success">✓ Saved</span>
+            <span appInk="app.warning">! Battery is getting low</span>
+            <span appInk="app.error">✕ No network</span>
+          </div>
+          <div class="buttons">
+            <span class="button" appGround="app.raised"><span appInk="app.text">Cancel</span></span>
+            <span class="button" appGround="app.accent"><b appInk="app.onAccent">Apply</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="column">
+      <div class="app toast" appGround="app.panel">
+        <i class="dot" appGround="app.badge"></i>
+        <div>
+          <b appInk="app.text">Halley is back early!</b>
+          <p appInk="app.muted">Mira sent you 3 pictures</p>
+        </div>
+        <span class="button" appGround="app.hover"><span appInk="app.accent">Look</span></span>
+      </div>
+      <div class="app menu" appGround="app.panel">
+        <div class="field" appGround="app.raised"><span appInk="app.text">st</span></div>
+        <span appGround="app.selection"><b appInk="app.accent">St</b>ar charts</span>
+        <span appInk="app.text">Steam</span>
+        <span appInk="app.text">Text editor</span>
+      </div>
+    </div>
+  </div>
+</div>

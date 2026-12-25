@@ -1,0 +1,61 @@
+:host {
+  display: block;
+  min-width: 0;
+  height: 100%;
+}
+
+.window {
+  height: 100%;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--p-text);
+  scrollbar-color: var(--p-border) transparent;
+}
+
+:host-context(.inspectable) [data-target] {
+  cursor: pointer;
+}
+
+:host-context(.inspectable) .ink:hover {
+  border-radius: 4px;
+  background: var(--p-hover);
+}
+
+.ink.picked,
+:host-context(.inspectable) .ink.picked:hover {
+  border-radius: 4px;
+  background: var(--p-selection);
+}
+
+.ground {
+  --ring: var(--p-text);
+  --ring-offset: -2px;
+  --ring-strength: 0%;
+}
+
+.ground.picked {
+  outline: 2px solid color-mix(in oklab, var(--ring) var(--ring-strength), transparent);
+  outline-offset: var(--ring-offset);
+  animation: light-up 1.4s ease-out;
+}
+
+.ground.picked:focus-visible {
+  outline-color: var(--p-accent);
+  animation: none;
+}
+
+@keyframes light-up {
+  from,
+  30% {
+    /* Not just var(--ring): fading between two color formats turns yellow on the way. */
+    outline-color: color-mix(in oklab, var(--ring) 100%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ground.picked {
+    outline-color: color-mix(in oklab, var(--ring) max(var(--ring-strength), 40%), transparent);
+    animation: none;
+  }
+}

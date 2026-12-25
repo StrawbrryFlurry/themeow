@@ -1,0 +1,6 @@
+[install]
+# Dependencies may not run code while installing.
+ignoreScripts = true
+# Hijacked releases are usually found within days.
+minimumReleaseAge = "7d"
+linker = "isolated"

@@ -1,0 +1,151 @@
+<section class="selected" aria-labelledby="selected">
+  <div class="heading">
+    <i [style.background]="color()"></i>
+    <div>
+      <h2 id="selected">{{ label() }}</h2>
+      <p>{{ description() }}</p>
+    </div>
+    @if (changed()) {
+      <button type="button" (click)="store.reset(target())">Reset</button>
+    }
+  </div>
+  @if (faint()) {
+    <p class="warning">
+      Hard to read, the contrast is {{ contrast().toFixed(1) }} and should be 4.5 or more.
+    </p>
+  }
+
+  <div class="choices large" role="group" aria-label="Color">
+    @for (choice of choices(); track choice.ref) {
+      <button
+        type="button"
+        [title]="choice.name"
+        [attr.aria-label]="'Use ' + choice.name"
+        [attr.aria-pressed]="base() === choice.ref"
+        [style.background]="choice.color"
+        (click)="pickBase(choice.ref)"
+      ></button>
+    }
+    <button
+      type="button"
+      title="Own color"
+      aria-label="Own color"
+      [attr.aria-pressed]="!base()"
+      [style.background]="base() ? null : color()"
+      (click)="pickOwn(color())"
+    >
+      @if (base()) {
+        <span aria-hidden="true">+</span>
+      }
+    </button>
+  </div>
+
+  @if (base()) {
+    <h3 id="mix">Mix in</h3>
+    <div class="choices small" role="group" aria-labelledby="mix">
+      @for (choice of choices(); track choice.ref) {
+        <button
+          type="button"
+          [title]="choice.name"
+          [attr.aria-label]="'Mix in ' + choice.name"
+          [attr.aria-pressed]="blend()?.toward === choice.ref"
+          [style.background]="choice.color"
+          (click)="pickBlend(choice.ref)"
+        ></button>
+      }
+    </div>
+    @if (blend()) {
+      <label class="amount">
+        <input
+          type="range"
+          min="5"
+          max="95"
+          step="5"
+          aria-label="Amount to mix in"
+          [value]="percent()"
+          #amount
+          (input)="pickAmount(amount.value)"
+        />
+        {{ percent() }}%
+      </label>
+    }
+  } @else {
+    <app-picker
+      [color]="color()"
+      [kind]="kind()"
+      [background]="readsOnBackground() ? theme().palette.background : undefined"
+      (picked)="pickOwn($event)"
+    >
+      <h3>Own color</h3>
+    </app-picker>
+    @if (!full()) {
+      <button
+        type="button"
+        title="Gives it a name, so other things can use it as well"
+        (click)="store.promote(target())"
+      >
+        Add to palette
+      </button>
+    }
+  }
+</section>
+
+<div class="list">
+  @if (unreadable().length) {
+    <section>
+      <h3>Hard to read</h3>
+      <div class="checks">
+        @for (item of unreadable(); track item.target) {
+          <button
+            type="button"
+            [style.color]="colorOf(item.target)"
+            [style.background]="theme().palette.background"
+            (click)="store.selected.set(item.target)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+    </section>
+  }
+  @if (lookalikes().length) {
+    <section>
+      <h3>Hard to tell apart</h3>
+      @for (pair of lookalikes(); track pair[0].target + pair[1].target) {
+        <div class="checks pair">
+          @for (item of pair; track item.target) {
+            <button
+              type="button"
+              [style.color]="colorOf(item.target)"
+              [style.background]="theme().palette.background"
+              (click)="store.selected.set(item.target)"
+            >
+              {{ item.label }}
+            </button>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  @for (group of groups; track group.label) {
+    <section>
+      <h3>{{ group.label }}</h3>
+      <div class="targets">
+        @for (item of group.targets; track item.target) {
+          <button
+            type="button"
+            [attr.aria-pressed]="target() === item.target"
+            (click)="store.selected.set(item.target)"
+          >
+            <i [style.background]="colorOf(item.target)"></i>
+            <span>{{ item.label }}</span>
+            @if (theme().overrides[item.target]) {
+              <b title="Changed by you" aria-label="changed"></b>
+            }
+          </button>
+        }
+      </div>
+    </section>
+  }
+</div>

@@ -1,0 +1,85 @@
+<div class="heading">
+  <div class="title"><ng-content /></div>
+  @if (eyeDropper) {
+    <button
+      type="button"
+      aria-label="Pick from the screen"
+      title="Pick from the screen"
+      (click)="pickFromScreen()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20l1-4 8-8 3 3-8 8zM12 7l5 5M15 6l2-2a2 2 0 0 1 3 3l-2 2" />
+      </svg>
+    </button>
+  }
+  <input
+    type="text"
+    class="hex"
+    aria-label="Hex code"
+    title="Type or paste a hex code"
+    autocomplete="off"
+    spellcheck="false"
+    [value]="color()"
+    #hex
+    (focus)="hex.select()"
+    (input)="enter(hex.value, false)"
+    (change)="enter(hex.value, true)"
+    (blur)="hex.value = color()"
+  />
+</div>
+
+<div
+  class="sheet"
+  aria-hidden="true"
+  [style.grid-template-columns]="'repeat(' + columns + ', 1fr)'"
+  #sheet
+  (mousedown)="$event.preventDefault()"
+  (pointerdown)="grab($event, sheet)"
+  (pointermove)="pickChip($event, sheet)"
+>
+  @for (chip of chips(); track $index) {
+    <i [class.faint]="chip.faint" [class.current]="chip.current" [style.background]="chip.hex"></i>
+  }
+</div>
+
+<div class="sliders">
+  <label>
+    Hue
+    <input
+      type="range"
+      max="360"
+      [style.background]="hues()"
+      [value]="lch().h"
+      #hue
+      (input)="change({ h: hue.valueAsNumber })"
+    />
+  </label>
+  <label>
+    Strength
+    <input
+      type="range"
+      max="100"
+      [style.background]="strengths()"
+      [value]="strength()"
+      #strong
+      (input)="changeStrength(strong.valueAsNumber)"
+    />
+  </label>
+  <label>
+    Brightness
+    <span class="marked">
+      <input
+        type="range"
+        step="0.5"
+        [max]="brightest() * 100"
+        [style.background]="brightnesses()"
+        [value]="lch().l * 100"
+        #bright
+        (input)="change({ l: bright.valueAsNumber / 100 })"
+      />
+      @if (readableFrom(); as position) {
+        <b title="Readable from here on" [style.left]="position"></b>
+      }
+    </span>
+  </label>
+</div>
